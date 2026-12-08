@@ -126,6 +126,7 @@ h2{font-weight:500;font-size:18px;margin:36px 0 6px}
 /* ============ الأسعار بتتعدل من ملف prices.txt ============ */
 const CATALOG = [
   { id:'bvn', name:'BVN', items:[
+    ['بلاور BVN BDTX مقاس 4 بوصة', 6450],
     ['بلاور BVN BDTX مقاس 5 بوصة', 6900],
     ['بلاور BVN BDTX مقاس 6 بوصة', 7100],
     ['بلاور BVN BDTX مقاس 8 بوصة', 9700],
@@ -159,7 +160,7 @@ const CATALOG = [
     ['كوع', 450] ] }
 ];
 /* أسماء الأسعار في ملف prices.txt، بنفس ترتيب القايمة */
-const CODES = {"bvn": ["BVN 5", "BVN 6", "BVN 8", "BVN 10", "BVN 12", "BVN 14", "BVN Plastic 5", "BVN Plastic 6", "BVN Plastic 8"], "bla": ["Blauberg 5", "Blauberg 6", "Blauberg 8", "Blauberg 10", "Blauberg 12", "Blauberg Turbo 5", "Blauberg Turbo 6", "Blauberg Turbo 8"], "tur": ["China Turbo 6", "China Turbo 8"], "val": ["Valco"], "add": ["Hood", "Duct 5", "Duct 6", "Shutter", "Grille", "Core", "Reducer", "Elbow"]};
+const CODES = {"bvn": ["BVN 4", "BVN 5", "BVN 6", "BVN 8", "BVN 10", "BVN 12", "BVN 14", "BVN Plastic 5", "BVN Plastic 6", "BVN Plastic 8"], "bla": ["Blauberg 5", "Blauberg 6", "Blauberg 8", "Blauberg 10", "Blauberg 12", "Blauberg Turbo 5", "Blauberg Turbo 6", "Blauberg Turbo 8"], "tur": ["China Turbo 6", "China Turbo 8"], "val": ["Valco"], "add": ["Hood", "Duct 5", "Duct 6", "Shutter", "Grille", "Core", "Reducer", "Elbow"]};
 let BACK = 500;
 const SCOPE = [
   ['2 متر صاج مجلفن درجة أولى','5 بوصة، سمك 0.6 مم'], ['مسلوب للتحويل'], ['فتحة كور','مجانية'],
@@ -189,10 +190,16 @@ const fmt = v => (Math.round(v * 100) / 100).toLocaleString('en-US', { maximumFr
 const r2 = v => Math.round(v * 100) / 100;
 
 /* ---------- البيانات ---------- */
-const KEY = 'sevenair-quote-v1';
+const KEY = 'sevenair-quote-v2', KEY1 = 'sevenair-quote-v1';
 const blank = () => ({ step:1, tab:'bvn', client:'', phone:'', qty:{}, price:{}, custom:[], discount:'', transport:'', draft:{ name:'', detail:'', price:'', qty:'1' } });
 let editing = null, S = blank();
-try { const o = JSON.parse(localStorage.getItem(KEY)); if (o && o.qty) S = Object.assign(blank(), o); } catch (e) {}
+/* عرض محفوظ من قبل إضافة مقاس 4: كل بنود BVN بتتزحزح خطوة، عشان الـ5 متبقاش 4 */
+const shift = o => Object.fromEntries(Object.entries(o || {}).map(([k, v]) => [k.replace(/^bvn(\d+)$/, (_, n) => 'bvn' + (+n + 1)), v]));
+try {
+  let o = JSON.parse(localStorage.getItem(KEY));
+  if (!o && (o = JSON.parse(localStorage.getItem(KEY1)))) { o.qty = o.qty && shift(o.qty); o.price = shift(o.price); }
+  if (o && o.qty) S = Object.assign(blank(), o);
+} catch (e) {}
 const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 const ALL = {}; CATALOG.forEach(g => g.items.forEach((it, i) => ALL[g.id + i] = { key:g.id + i, name:it[0], base:it[1], detail:it[2] || '', blower:!!g.blower }));
 function lines() {
