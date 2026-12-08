@@ -126,35 +126,40 @@ h2{font-weight:500;font-size:18px;margin:36px 0 6px}
 /* ============ الأسعار بتتعدل من ملف prices.txt ============ */
 const CATALOG = [
   { id:'bvn', name:'BVN', items:[
-    ['بلاور BVN BDTX مقاس 5 بوصة', 6500],
-    ['بلاور BVN BDTX مقاس 6 بوصة', 6850],
-    ['بلاور BVN BDTX مقاس 8 بوصة', 9500],
-    ['بلاور BVN BDTX مقاس 10 بوصة', 9850],
-    ['بلاور BVN BDTX مقاس 12 بوصة', 13450],
-    ['بلاور BVN BDTX مقاس 14 بوصة', 25000] ], blower:true },
+    ['بلاور BVN BDTX مقاس 5 بوصة', 6900],
+    ['بلاور BVN BDTX مقاس 6 بوصة', 7100],
+    ['بلاور BVN BDTX مقاس 8 بوصة', 9700],
+    ['بلاور BVN BDTX مقاس 10 بوصة', 9950],
+    ['بلاور BVN BDTX مقاس 12 بوصة', 14450],
+    ['بلاور BVN BDTX مقاس 14 بوصة', 26000],
+    ['بلاور BVN Turbo مقاس 5 بوصة', 8950],
+    ['بلاور BVN Turbo مقاس 6 بوصة', 9200],
+    ['بلاور BVN Turbo مقاس 8 بوصة', 12500] ], blower:true },
   { id:'bla', name:'Blauberg', items:[
-    ['بلاور Blauberg مقاس 5 بوصة', 9500],
+    ['بلاور Blauberg مقاس 5 بوصة', 9550],
     ['بلاور Blauberg مقاس 6 بوصة', 9850],
-    ['بلاور Blauberg مقاس 8 بوصة', 12500],
-    ['بلاور Blauberg مقاس 10 بوصة', 13850],
-    ['بلاور Blauberg مقاس 12 بوصة', 17450] ], blower:true },
-  { id:'tur', name:'Turbo', items:[
+    ['بلاور Blauberg مقاس 8 بوصة', 15900],
+    ['بلاور Blauberg مقاس 10 بوصة', 16250],
+    ['بلاور Blauberg مقاس 12 بوصة', 19950],
+    ['بلاور Blauberg Turbo مقاس 5 بوصة', 12450],
+    ['بلاور Blauberg Turbo مقاس 6 بوصة', 12700],
+    ['بلاور Blauberg Turbo مقاس 8 بوصة', 14200] ], blower:true },
+  { id:'tur', name:'Turbo صيني', items:[
     ['بلاور Turbo مقاس 6 بوصة', 7000, 'صناعة صينية'],
     ['بلاور Turbo مقاس 8 بوصة', 10000, 'صناعة صينية'] ], blower:true },
   { id:'val', name:'Valco', items:[ ['شفاط Valco ديكوري', 3500] ] },
   { id:'add', name:'الإضافات', items:[
-    ['تأسيسة هود', 3000],
-    ['صاج 5 بوصة', 450, 'بالمتر الطولي'],
-    ['صاج 6 بوصة', 550, 'بالمتر الطولي'],
-    ['شاتر خارجي', 500],
-    ['جريلة فاينال لوك', 500],
-    ['فتحة كور', 350],
-    ['مسلوب', 450],
-    ['كوع', 350] ] }
+    ['تأسيسة هود', 3100],
+    ['صاج 5 بوصة', 550, 'بالمتر الطولي'],
+    ['صاج 6 بوصة', 650, 'بالمتر الطولي'],
+    ['شاتر خارجي', 600],
+    ['جريلة فاينال لوك', 700],
+    ['فتحة كور', 450],
+    ['مسلوب', 550],
+    ['كوع', 450] ] }
 ];
 /* أسماء الأسعار في ملف prices.txt، بنفس ترتيب القايمة */
-const CODES = { bvn:['BVN 5','BVN 6','BVN 8','BVN 10','BVN 12','BVN 14'], bla:['Blauberg 5','Blauberg 6','Blauberg 8','Blauberg 10','Blauberg 12'], tur:['Turbo 6','Turbo 8'], val:['Valco'],
-  add:['Hood','Duct 5','Duct 6','Shutter','Grille','Core','Reducer','Elbow'] };
+const CODES = {"bvn": ["BVN 5", "BVN 6", "BVN 8", "BVN 10", "BVN 12", "BVN 14", "BVN Turbo 5", "BVN Turbo 6", "BVN Turbo 8"], "bla": ["Blauberg 5", "Blauberg 6", "Blauberg 8", "Blauberg 10", "Blauberg 12", "Blauberg Turbo 5", "Blauberg Turbo 6", "Blauberg Turbo 8"], "tur": ["China Turbo 6", "China Turbo 8"], "val": ["Valco"], "add": ["Hood", "Duct 5", "Duct 6", "Shutter", "Grille", "Core", "Reducer", "Elbow"]};
 let BACK = 500;
 const SCOPE = [
   ['2 متر صاج مجلفن درجة أولى','5 بوصة، سمك 0.6 مم'], ['مسلوب للتحويل'], ['فتحة كور','مجانية'],
@@ -260,7 +265,7 @@ function catalog() {
   }
   const g = CATALOG.find(x => x.id === S.tab) || CATALOG[0];
   $('cat').innerHTML = `<ul class="rows">${g.items.map((it, i) => { const k = g.id + i, q = S.qty[k] || 0;
-    return `<li data-k="${k}" class="${q ? 'on' : ''}"><div><strong>${esc(it[0].replace(/^بلاور (BVN )?/, ''))}</strong><small>${fmt(S.price[k] != null ? S.price[k] : it[1])} جنيه${it[2] ? '، ' + esc(it[2]) : ''}</small></div>
+    return `<li data-k="${k}" class="${q ? 'on' : ''}"><div><strong>${esc(it[0].replace(/^بلاور (BVN |Blauberg (?=Turbo))?/, ''))}</strong><small>${fmt(S.price[k] != null ? S.price[k] : it[1])} جنيه${it[2] ? '، ' + esc(it[2]) : ''}</small></div>
     <div class="qty"><button type="button" class="plus" aria-label="زوّد ${esc(it[0])}">${PLUS}</button><input inputmode="decimal" autocomplete="off" aria-label="كمية ${esc(it[0])}" value="${q ? fmt(q) : ''}"><button type="button" class="minus" aria-label="قلّل ${esc(it[0])}">${MINUS}</button></div></li>`; }).join('')}</ul>`;
 }
 function review() {

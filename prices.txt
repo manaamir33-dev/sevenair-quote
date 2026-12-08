@@ -1,47 +1,55 @@
 # غيّر الرقم اللي بعد علامة = بس
 # متغيّرش الاسم اللي قبلها
 
-BVN 5 = 6500
-BVN 6 = 6850
-BVN 8 = 9500
-BVN 10 = 9850
-BVN 12 = 13450
-BVN 14 = 25000
+BVN 5 = 6900
+BVN 6 = 7100
+BVN 8 = 9700
+BVN 10 = 9950
+BVN 12 = 14450
+BVN 14 = 26000
 
-Blauberg 5 = 9500
+BVN Turbo 5 = 8950
+BVN Turbo 6 = 9200
+BVN Turbo 8 = 12500
+
+Blauberg 5 = 9550
 Blauberg 6 = 9850
-Blauberg 8 = 12500
-Blauberg 10 = 13850
-Blauberg 12 = 17450
+Blauberg 8 = 15900
+Blauberg 10 = 16250
+Blauberg 12 = 19950
 
-Turbo 6 = 7000
-Turbo 8 = 10000
+Blauberg Turbo 5 = 12450
+Blauberg Turbo 6 = 12700
+Blauberg Turbo 8 = 14200
+
+China Turbo 6 = 7000
+China Turbo 8 = 10000
 
 Valco = 3500
 
 # تأسيسة هود
-Hood = 3000
+Hood = 3100
 
 # صاج 5 بوصة بالمتر
-Duct 5 = 450
+Duct 5 = 550
 
 # صاج 6 بوصة بالمتر
-Duct 6 = 550
+Duct 6 = 650
 
 # شاتر خارجي
-Shutter = 500
+Shutter = 600
 
 # جريلة فاينال لوك
-Grille = 500
+Grille = 700
 
 # فتحة كور
-Core = 350
+Core = 450
 
 # مسلوب
-Reducer = 450
+Reducer = 550
 
 # كوع
-Elbow = 350
+Elbow = 450
 
 # خصم الباك تو باك
 Back to back = 500
