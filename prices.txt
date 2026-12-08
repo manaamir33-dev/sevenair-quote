@@ -8,9 +8,10 @@ BVN 10 = 9950
 BVN 12 = 14450
 BVN 14 = 26000
 
-BVN Turbo 5 = 8950
-BVN Turbo 6 = 9200
-BVN Turbo 8 = 12500
+# BVN بلاستيك
+BVN Plastic 5 = 8950
+BVN Plastic 6 = 9200
+BVN Plastic 8 = 12500
 
 Blauberg 5 = 9550
 Blauberg 6 = 9850
